@@ -9,7 +9,7 @@ A simple, accessible two-player Tic-tac-toe game built with plain HTML, CSS, and
 - Win and draw detection
 - Winning-cell highlight
 - Session score tracking for X, O, and draws
-- New Round and Reset Scores controls
+- New Game and Reset Scores controls
 - Keyboard navigation with arrow keys and Enter/Space
 - Responsive design for desktop and mobile
 
