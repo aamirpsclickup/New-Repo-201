@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An accessible two-player Tic-tac-toe game built with plain HTML, CSS and JavaScript." />
+  <title>Tic-tac-toe</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">Tic-tac-toe</h1>
+      <p id="status" class="status" role="status" aria-live="polite">Player X's turn</p>
+    </header>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score score--x"><span class="score__label">X</span><span id="scoreX" class="score__value">0</span></div>
+      <div class="score score--draw"><span class="score__label">Draws</span><span id="scoreDraw" class="score__value">0</span></div>
+      <div class="score score--o"><span class="score__label">O</span><span id="scoreO" class="score__value">0</span></div>
+    </section>
+
+    <div id="board" class="board" role="grid" aria-label="Tic-tac-toe board"></div>
+
+    <div class="controls">
+      <button id="newRound" type="button" class="btn btn--primary">New Round</button>
+      <button id="resetScores" type="button" class="btn">Reset Scores</button>
+    </div>
+
+    <footer class="app__footer">
+      <p>Two-player local game. Use mouse or keyboard (arrow keys to move, Enter/Space to place).</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
