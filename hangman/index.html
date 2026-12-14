@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive, accessible browser-based Hangman game.">
+  <title>Hangman</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game" aria-labelledby="game-title">
+    <header class="game__header">
+      <p class="eyebrow">Classic word game</p>
+      <h1 id="game-title">Hangman</h1>
+      <p>Guess the word before the drawing is complete.</p>
+    </header>
+
+    <section class="game__board" aria-label="Hangman game board">
+      <div class="drawing-panel" aria-label="Hangman illustration">
+        <svg class="hangman" viewBox="0 0 240 260" role="img" aria-labelledby="drawing-title drawing-description">
+          <title id="drawing-title">Hangman drawing</title>
+          <desc id="drawing-description">The drawing gains one body part for every incorrect guess.</desc>
+          <g class="gallows" aria-hidden="true">
+            <path d="M20 240H210M55 240V20H165M55 55L90 20M165 20V52"/>
+          </g>
+          <g class="figure" aria-hidden="true">
+            <circle data-part="0" cx="165" cy="78" r="26" hidden/>
+            <path data-part="1" d="M165 104V168" hidden/>
+            <path data-part="2" d="M165 122L126 148" hidden/>
+            <path data-part="3" d="M165 122L204 148" hidden/>
+            <path data-part="4" d="M165 168L132 215" hidden/>
+            <path data-part="5" d="M165 168L198 215" hidden/>
+          </g>
+        </svg>
+        <p class="mistakes"><span id="wrong-count">0</span> / 6 wrong guesses</p>
+      </div>
+
+      <div class="play-panel">
+        <div id="word" class="word" aria-label="Word to guess"></div>
+        <p id="status" class="status" role="status" aria-live="polite">Choose a letter to begin.</p>
+        <div id="keyboard" class="keyboard" aria-label="Letter keyboard"></div>
+        <button id="new-game" class="new-game" type="button">New Game</button>
+      </div>
+    </section>
+
+    <p class="help">Use the on-screen letters or your physical keyboard.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
