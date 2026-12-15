@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Cut the Fruits: a responsive canvas slicing game.">
+  <title>Cut the Fruits</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud" aria-label="Game status">
+      <div><span class="label">Score</span><strong id="score">0</strong></div>
+      <div><span class="label">Missed</span><strong><span id="missed">0</span>/3</strong></div>
+      <div><span class="label">Best</span><strong id="highScore">0</strong></div>
+      <button id="mute" class="icon-button" type="button" aria-pressed="false" aria-label="Mute sound">🔊</button>
+    </header>
+
+    <section class="play-area" aria-label="Cut the Fruits game">
+      <canvas id="game" aria-label="Swipe across fruit to slice it; avoid bombs"></canvas>
+      <div id="combo" class="combo" aria-live="polite"></div>
+
+      <div id="startPanel" class="panel">
+        <p class="eyebrow">Arcade slicing</p>
+        <h1>Cut the Fruits</h1>
+        <p>Swipe with a mouse, finger, or stylus. Slice fruit, build combos, and avoid bombs.</p>
+        <button id="start" type="button">Start Game</button>
+      </div>
+
+      <div id="gameOverPanel" class="panel hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+        <p class="eyebrow">Round complete</p>
+        <h2 id="gameOverTitle">Game Over</h2>
+        <p id="reason"></p>
+        <div class="results">
+          <span>Final score <strong id="finalScore">0</strong></span>
+          <span>High score <strong id="finalHighScore">0</strong></span>
+        </div>
+        <button id="playAgain" type="button">Play Again</button>
+      </div>
+    </section>
+
+    <p class="help">One continuous swipe through multiple fruits earns a combo bonus.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
